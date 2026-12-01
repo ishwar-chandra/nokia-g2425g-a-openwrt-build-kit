@@ -1,0 +1,22 @@
+# OpenWrt diffconfig — EcoNet EN7528 Generic RAM-Only Initramfs
+# Safe first-boot test image (does not write to SPI NAND flash)
+CONFIG_TARGET_econet=y
+CONFIG_TARGET_econet_en7528=y
+CONFIG_TARGET_econet_en7528_DEVICE_en7528_generic=y
+CONFIG_TARGET_ROOTFS_INITRAMFS=y
+
+# MediaTek Wi-Fi drivers (MT7613BEN 5 GHz + MT7603 2.4 GHz)
+CONFIG_PACKAGE_kmod-mt7615e=y
+CONFIG_PACKAGE_kmod-mt7603=y
+CONFIG_PACKAGE_wpad-mesh-mbedtls=y
+# CONFIG_PACKAGE_wpad-basic-mbedtls is not set
+
+# Web UI + Wireless Repeater support
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-proto-relay=y
+CONFIG_PACKAGE_relayd=y
+
+# Diagnostics & MTD inspection tools
+CONFIG_PACKAGE_mtd=y
+CONFIG_PACKAGE_nand-utils=y
+CONFIG_PACKAGE_openssh-sftp-server=y

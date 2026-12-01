@@ -1,0 +1,12 @@
+# Append this device definition to openwrt/target/linux/econet/image/en7528.mk
+# Verify TRX_MODEL if your Bootbase1.1 checks a specific TRX magic/model string.
+
+define Device/nokia_g-2425g-a
+  DEVICE_VENDOR := Nokia
+  DEVICE_MODEL := G-2425G-A
+  DEVICE_VARIANT := 3TN00562AABA
+  DEVICE_DTS := en7528_nokia_g-2425g-a
+  IMAGES := tclinux.trx
+  IMAGE/tclinux.trx := append-kernel | lzma | tclinux-trx
+endef
+TARGET_DEVICES += nokia_g-2425g-a

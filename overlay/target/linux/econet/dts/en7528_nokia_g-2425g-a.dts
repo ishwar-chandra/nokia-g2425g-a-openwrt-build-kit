@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/dts-v1/;
+
+#include "en7528.dtsi"
+
+/*
+ * TEMPLATE DTS for Nokia G-2425G-A (HWVer: 3TN00562AABA / PCB: G-1425G-D 2024 02 05)
+ * Based on upstream OpenWrt target/linux/econet/dts/en7528_dasan_h660gm-a.dts
+ *
+ * CRITICAL: Before building a flashable tclinux.trx image, capture your board's
+ * exact MTD partition table from the UART bootlog and run:
+ *     python3 scripts/parse-uart-mtd.py bootlog.txt
+ * Then replace the placeholder reg = <offset size> values under &nand below!
+ */
+
+/ {
+	model = "Nokia G-2425G-A (3TN00562AABA)";
+	compatible = "nokia,g-2425g-a", "econet,en7528";
+
+	memory@0 {
+		device_type = "memory";
+		/* 256 MB RAM (0x10000000) — verify against UART bootlog */
+		reg = <0x00000000 0x10000000>;
+	};
+
+	chosen {
+		stdout-path = "/serial@1fbf0000:115200";
+		linux,usable-memory-range = <0x00020000 0x0ffe0000>;
+	};
+};
+
+&nand {
+	status = "okay";
+	econet,bmt;
+	econet,bbt-table-size = <250>;
+
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* [VERIFY FROM UART BOOTLOG] Typical 256 MB EcoNet EN7528 layout */
+		partition@0 {
+			label = "bootloader";
+			reg = <0x0 0x40000>;
+			read-only;
+		};
+
+		partition@40000 {
+			label = "romfile";
+			reg = <0x40000 0x40000>;
+			read-only;
+		};
+
+		partition@80000 {
+			label = "tclinux";
+			/* [REPLACE WITH EXACT SIZE FROM YOUR BOOTLOG] */
+			reg = <0x80000 0x2000000>;
+			econet,enable-remap;
+		};
+
+		partition@2080000 {
+			label = "tclinux_slave";
+			/* [REPLACE WITH EXACT OFFSET/SIZE FROM YOUR BOOTLOG] */
+			reg = <0x2080000 0x2000000>;
+		};
+
+		partition@ddc0000 {
+			label = "reservearea";
+			/* [REPLACE WITH EXACT OFFSET/SIZE — CONTAINS WIFI CALIBRATION] */
+			reg = <0xddc0000 0x240000>;
+			read-only;
+		};
+	};
+};
